@@ -1,54 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Exercicio 6</title>
-</head>
-<body>
-    <div id="inputValores">
-        <h1>Informe os valores de intervalo pra descobrir os números primos:</h1><br>
-
-        <label for="minimo">Valor Minimo</label>
-        <input id="minimo" type="number" placeholder="Minimo">
-
-        <label for="maximo">Valor Maximo</label>
-        <input id="maximo" type="number" placeholder="Maximo">
-
-        <button id="acharPrimos" onclick="calcularPrimos()">Achar primos</button><br>
-
-    </div>
-
-    <div id="resultados">
-        <h1>Dentro desse intervalo, os números primos são:</h1><br>
-
-        <p id="resultado"></p>
-
-    </div>
-
-</body>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+    </head>
+    <body>
+        <input type="number" id="inicio"><br>
+        <input type="number" id="fim"><br>
+        <button onclick="ehPrimo()">
+            Verificar
+        </button>
+        <div id="resultadoPrimos"></div>
+    </body>
     <script>
+    function ehPrimo() {
+        const inicio = parseInt(document.getElementById("inicio").value);
+        const fim = parseInt(document.getElementById("fim").value);
+        const resultado = document.getElementById("resultadoPrimos");
+        let numeros = [];
 
-        function calcularPrimos(){
-            let min = Number(minimo.value)
-            let max = Number(maximo.value)
+        if(inicio <= fim) {
+            for (let i = inicio; i <= fim; i++){
+                if (i < 2) continue;
 
-            if (isNaN(min) || isNaN(max) || min>=max){
-                alert("Digite valores válidos")
-                return
+                let primo = true;
+
+                for (let j = 2; j <= Math.sqrt(i); j++) {
+                    if (i % j === 0){
+                        primo = false;
+                        break;
+                    }
+                }
+
+                if (primo) {
+                    numeros.push(i);
+                }
             }
-
-            let intervalo = max-min;
-
-            for(indice=0; indice<intervalo; indice++){
-
-            
-
-            }
-
+            resultado.textContent = numeros;
         }
-
-    </script>
-
-
+    }
+</script>
 </html>

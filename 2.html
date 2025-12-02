@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questão 2</title>
+</head>
+<body>
+    <h1>operadores/variaveis</h1><br><br>
+
+    <button id="botao">executa</button><br>
+    
+    <h2>Tipos das Variáveis</h2>
+    <p id="string"></p>
+    <p id="numero"></p>
+    <p id="boolean"></p>
+    <p id="objeto"></p>
+    <p id="array"></p>
+    <p id="undefined"></p>
+    <p id="null"></p><br>
+    
+    <h2>Operações Entre Tipos</h2>
+    <p id="op1"></p>
+    <p id="op2"></p>
+    <p id="op3"></p>
+    <p id="op4"></p>
+
+
+
+    <script>
+        document.getElementById("botao").addEventListener("click", () => {
+            const texto = "oi";
+            const numero = 12;
+            const booleano = true;
+            const objeto = { nome: "Lia", curso: info };
+            const array = [1, 2, 3, 4];
+            let indefinido;
+            const nulo = null;
+            
+
+            document.getElementById("String").innerText = "String: " + typeof texto;
+
+            document.getElementById("numero").innerText = "Number: " + typeof numero;
+
+            document.getElementById("boolean").innerText = "Boolean: " + typeof booleano;
+
+            document.getElementById("objeto").innerText = "Object: " + typeof objeto;
+
+            document.getElementById("array").innerText = "Array: " + typeof array;
+
+            document.getElementById("undefined").innerText = "Undefined: " + typeof indefinido;
+
+            document.getElementById("null").innerText = "Null: " + typeof nulo;
+          
+
+            const op1 = texto + numero;
+            const op2 = booleano * numero;
+            const op3 = numero + null;
+            const op4 = numero + undefined;
+
+            console.log("string + number:", op1);
+            console.log("boolean * number:", op2);
+            console.log("number + null:", op3);
+            console.log("number + undefined:", op4);
+
+            document.getElementById("op1").innerText = `"oi" + 12 = ${op1}`;
+            document.getElementById("op2").innerText = `true * 12 = ${op2}`;
+            document.getElementById("op3").innerText = `12 + null = ${op3}`;
+            document.getElementById("op4").innerText = `12 + undefined = ${op4}`;
+        });
+    </script>
+</body>
+</html>
